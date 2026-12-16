@@ -1,0 +1,50 @@
+---
+layout: community
+---
+{%- assign category = page.categories | first -%}
+{%- assign category_slug = category | slugify -%}
+{%- assign author = site.data.authors[page.author] -%}
+{%- if page.reading_time -%}{%- assign reading = page.reading_time -%}{%- else -%}{%- assign reading = content | strip_html | number_of_words | divided_by: 200 | plus: 1 -%}{%- endif %}
+		<div class="page-grid">
+			<article class="prose">
+				<p class="crumb"><a href="{{ '/insights' | relative_url }}">Blog</a>{% if category %} / <a href="{{ '/category/' | append: category_slug | relative_url }}">{{ category }}</a>{% endif %}</p>
+				<h1>{{ page.title }}</h1>
+				<dl class="post-meta">
+					{% if author %}<div><dt>Author</dt><dd><a href="{{ '/author/' | append: page.author | relative_url }}">{{ author.name }}</a></dd></div>{% endif %}
+					<div><dt>Reading time</dt><dd>{{ reading }} min</dd></div>
+					<div><dt>Published</dt><dd><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%b %-d, %Y" }}</time></dd></div>
+				</dl>
+{{ content }}
+				<p class="connect"><strong>Connect</strong> <a href="https://x.com/selfdrivenf" target="_blank" rel="noopener">@selfdrivenF on X</a></p>
+				<nav class="page-nav" aria-label="Page navigation">
+					<a href="{{ '/insights' | relative_url }}">&larr; Back to Blog</a>
+				</nav>
+			</article>
+			<aside class="toc" aria-label="On this page">
+				<p class="toc-label">On this page</p>
+				<ol id="toc-list"></ol>
+			</aside>
+		</div>
+
+{%- assign related = site.posts | where_exp: "p", "p.categories contains category" | where_exp: "p", "p.url != page.url" -%}
+{% if related.size > 0 %}
+		<section class="related" aria-labelledby="related-title">
+			<div class="section-heading"><h2 id="related-title">Related Articles<span>.</span></h2></div>
+			<ul class="post-grid">
+				{% for post in related limit: 3 %}{% include post-card.html post=post heading="h3" index=forloop.index0 %}{% endfor %}
+			</ul>
+		</section>
+{% endif %}
+<script>
+	/* Build the "On this page" list from the article's h2 headings. */
+	(function(){
+		var list=document.getElementById('toc-list');
+		var heads=document.querySelectorAll('.prose h2');
+		if(!list||heads.length<2){var g=document.querySelector('.page-grid');if(g)g.classList.add('no-toc');var t=document.querySelector('.toc');if(t)t.hidden=true;return;}
+		heads.forEach(function(h,i){
+			if(!h.id)h.id='section-'+(i+1);
+			var li=document.createElement('li'),a=document.createElement('a');
+			a.href='#'+h.id;a.textContent=h.textContent;li.appendChild(a);list.appendChild(li);
+		});
+	})();
+</script>

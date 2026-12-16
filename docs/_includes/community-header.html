@@ -1,0 +1,13 @@
+	<header class="header">
+		<a class="logo" href="{{ '/' | relative_url }}">
+			<img class="logo-community logo-light" src="{{ '/assets/img/selfdriven-logo-blackcurrant-transparent.svg' | relative_url }}" alt="selfdriven" width="196" height="44" />
+			<img class="logo-community logo-dark" src="{{ '/assets/img/selfdriven-logo-white-transparent.svg' | relative_url }}" alt="selfdriven" width="195" height="43" />
+		</a>
+		<nav class="nav" aria-label="Main navigation">
+			<a href="{{ '/#for' | relative_url }}"{% if page.url contains '/for/' %} aria-current="page"{% endif %}>For you</a>
+			<a href="{{ '/#values' | relative_url }}">Values</a>
+			<a href="{{ '/insights' | relative_url }}"{% if page.section == 'insights' %} aria-current="page"{% endif %}>Insights</a>
+			<a href="https://www.selfdriven.foundation" target="_blank" rel="noopener">The Foundation</a>
+			<a href="{{ '/contact' | relative_url }}"{% if page.url == '/contact' %} aria-current="page"{% endif %}>Contact</a>
+		</nav>
+	</header>

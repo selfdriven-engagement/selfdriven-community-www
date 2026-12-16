@@ -1,0 +1,19 @@
+---
+layout: community
+title: "Insights | selfdriven.community"
+permalink: /insights
+section: insights
+description: "Insights, tips, and stories from our community: selfdriven news, insights and resources."
+---
+		<div class="page-head">
+			<p class="eyebrow">Insights</p>
+			<h1>selfdriven News, Insights and <em>Resources</em><span>.</span></h1>
+		</div>
+		{% include category-filter.html current="all" %}
+		{% if site.posts.size > 0 %}
+		<ul class="post-grid">
+			{% for post in site.posts %}{% include post-card.html post=post heading="h2" index=forloop.index0 %}{% endfor %}
+		</ul>
+		{% else %}
+		<p class="empty">No items found.</p>
+		{% endif %}

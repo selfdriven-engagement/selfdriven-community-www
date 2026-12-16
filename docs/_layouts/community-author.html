@@ -1,0 +1,16 @@
+---
+layout: community
+---
+{%- assign author = site.data.authors[page.author] -%}
+{%- assign posts = site.posts | where: "author", page.author %}
+		<div class="page-head">
+			<p class="eyebrow">Author</p>
+			<h1>{{ author.name }}<span>.</span></h1>
+		</div>
+		{% if posts.size > 0 %}
+		<ul class="post-grid">
+			{% for post in posts %}{% include post-card.html post=post heading="h2" index=forloop.index0 %}{% endfor %}
+		</ul>
+		{% else %}
+		<p class="empty">No items found.</p>
+		{% endif %}

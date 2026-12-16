@@ -1,0 +1,58 @@
+---
+layout: community
+---
+		<p class="crumb"><a href="{{ '/' | relative_url }}">selfdriven.community</a> / <a href="{{ '/#for' | relative_url }}">Built for you</a> / {{ page.short_title }}</p>
+
+		<section class="hero" id="top">
+			<div class="hero-copy">
+				<p class="eyebrow">{{ page.eyebrow }}</p>
+				<h1>selfdriven for <em>{{ page.short_title }}</em><span>.</span></h1>
+				<p class="intro">{{ page.intro }}</p>
+			</div>
+			<div class="hero-media">
+				<div class="hero-art">
+					<img class="hero-photo" fetchpriority="high" src="{{ page.hero.image | relative_url }}" alt="{{ page.hero.alt | default: '' }}" width="{{ page.hero.width }}" height="{{ page.hero.height }}"{% if page.hero.position %} style="object-position:{{ page.hero.position }}"{% endif %} />
+					<span class="art-label">SELFDRIVEN / FOR {{ page.short_title | upcase }}</span>
+				</div>
+			</div>
+		</section>
+
+		<section class="statement tight" aria-labelledby="statement-title">
+			<div class="statement-main">
+				<p class="eyebrow">{{ page.statement.label }}</p>
+				<h2 id="statement-title">{{ page.statement.heading }}</h2>
+			</div>
+			<div class="statement-side">
+				<p>{{ page.statement.side }}</p>
+			</div>
+		</section>
+
+		<section aria-label="{{ page.cards_label | default: page.short_title }}">
+			<ul class="scope-list cols-{{ page.cards | size }}">
+				{% for card in page.cards %}
+				<li class="plain"><span class="scope-num">{{ forloop.index | prepend: '0' }}</span><p class="statement-text">{{ card }}</p></li>
+				{% endfor %}
+			</ul>
+		</section>
+
+		<section class="feature" aria-labelledby="feature-title">
+			<div class="feature-media"><img src="{{ page.feature.image | relative_url }}" alt="{{ page.feature.alt | default: '' }}" width="{{ page.feature.width }}" height="{{ page.feature.height }}" loading="lazy" /></div>
+			<div class="feature-copy">
+				<h2 id="feature-title">{{ page.feature.heading }}</h2>
+				{% if page.feature.lead %}<p class="lead">{{ page.feature.lead }}</p>{% endif %}
+				<ul class="feature-list">
+					{% for item in page.feature.items %}<li>{{ item }}</li>
+					{% endfor %}
+				</ul>
+			</div>
+		</section>
+
+		<section class="custom-banner cta-only">
+			<div><p class="eyebrow">selfdriven for {{ page.short_title }}</p><h2{% if page.banner.long %} class="long"{% endif %}>{{ page.banner.heading }}</h2></div>
+			<div class="banner-copy"><a class="button light" href="{% if page.banner.internal %}{{ page.banner.url | relative_url }}{% else %}{{ page.banner.url }}{% endif %}"{% unless page.banner.internal %} target="_blank" rel="noopener"{% endunless %}>{{ page.banner.label }} <span>{% include arrow.html %}</span></a></div>
+		</section>
+
+		<nav class="page-nav" aria-label="Audience pages">
+			<a href="{{ '/#for' | relative_url }}">&larr; Built for you</a>
+			{% if page.next_url %}<a href="{{ page.next_url | relative_url }}">{{ page.next_title }} &rarr;</a>{% endif %}
+		</nav>

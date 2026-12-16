@@ -1,0 +1,4 @@
+# Keyed by the author's URL slug (docs/author/<slug>.html). Posts refer to it with `author: <slug>`.
+# The slug keeps the spelling used on the Webflow site so the old URL still works.
+mark-beyers:
+  name: "Mark Byers"

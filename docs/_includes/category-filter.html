@@ -1,0 +1,7 @@
+{%- comment -%} All + one chip per category that has a page in docs/category/. `current` is a category name or "all". {%- endcomment -%}
+<ul class="filter" aria-label="Filter by category">
+	<li><a href="{{ '/insights' | relative_url }}"{% if include.current == 'all' %} aria-current="page"{% endif %}>All</a></li>
+	{% assign category_pages = site.pages | where: "layout", "community-category" | sort: "category_name" %}
+	{% for cat in category_pages %}<li><a href="{{ cat.url | relative_url }}"{% if include.current == cat.category_name %} aria-current="page"{% endif %}>{{ cat.category_name }}</a></li>
+	{% endfor %}
+</ul>
